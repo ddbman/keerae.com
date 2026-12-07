@@ -1,4 +1,4 @@
-/* KEERAE: the four game toys. Each one is a small taste of how its game plays,
+/* KEERAE: the game toys. Each one is a small taste of how its game plays,
    drawn in that game's own colors. KIT.toys[id](host, opts) fills host with a canvas
    and returns { stop }. opts.bg === false skips the toy's own background so the world shows through. */
 (function () {
@@ -142,7 +142,7 @@
     el.className = 'k-secret'; el.setAttribute('role', 'status');
     el.innerHTML = '<svg class="k-secret-star" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><path d="' + STAR_D + '"/></svg><b></b><small></small>';
     el.querySelector('b').textContent = K.SECRETS[id];
-    el.querySelector('small').textContent = !r.fresh ? line : r.all ? 'That\u2019s all four. Squish is throwing a party up top.' : 'Secret ' + r.n + ' of ' + r.total + '. ' + line;
+    el.querySelector('small').textContent = !r.fresh ? line : r.all ? 'That\u2019s all ' + K.NUM[r.total] + '. Squish is throwing a party up top.' : 'Secret ' + r.n + ' of ' + r.total + '. ' + line;
     var old = S.host.querySelector('.k-secret'); if (old) old.remove();
     S.host.appendChild(el);
     setTimeout(function () { el.classList.add('k-out'); setTimeout(function () { el.remove(); }, 450); }, r.fresh && r.all ? 7000 : 4500);
@@ -887,5 +887,360 @@
     return t;
   }
 
-  K.toys = { squish: squish, ember: ember, rattlecup: rattlecup, rollaway: rollaway };
+  // ===================================================== HALF-COCKED
+  // A snowy valley in the game's own low-poly colours: teal pines with snow on their tips, a white
+  // stag, a paper target on a post, and hunters with googly eyes. K.hc holds the pieces the dream
+  // (index.html) and the toy share. Nothing here is a crosshair: the barrel is the only aim there is.
+  var HC = {
+    day: ['#4F86DB', '#8DB6EE', '#D3E3F7'], dusk: ['#232C6A', '#5B4F9E', '#E7A9A6'],
+    pine: '#2E7C74', pineDark: '#22665F', pineDusk: '#244F5A', pineDuskDark: '#1A3D47', trunk: '#7A4A3A', trunkDusk: '#4C3442',
+    stag: '#F3F1F8', stagShade: '#D6CFE4', coat: '#F29A38', coatDark: '#CF7A22', pants: '#3B5B5F', skin: '#9FB4BE', ink: '#2A2730'
+  };
+  function hcPine(g, x, y, h, night) { // (x, y) is the foot of the trunk, h the tree's height
+    var w = h * .5, tr = Math.max(1.5, h * .08);
+    g.fillStyle = night ? HC.trunkDusk : HC.trunk; g.fillRect(x - tr / 2, y - h * .17, tr, h * .17);
+    for (var i = 0; i < 3; i++) {
+      var by = y - h * (.12 + i * .24), ay = by - h * (.42 - i * .04), hw = w * (1 - i * .22) / 2, dip = h * .025;
+      g.fillStyle = night ? HC.pineDusk : HC.pine;
+      g.beginPath(); g.moveTo(x, ay); g.lineTo(x - hw, by); g.lineTo(x, by + dip); g.closePath(); g.fill();
+      g.fillStyle = night ? HC.pineDuskDark : HC.pineDark;
+      g.beginPath(); g.moveTo(x, ay); g.lineTo(x + hw, by); g.lineTo(x, by + dip); g.closePath(); g.fill();
+      var sy = ay + (by - ay) * .36, sw = hw * .36; // snow on the tier's tip
+      g.fillStyle = night ? '#DAD3EC' : '#FAFCFF';
+      g.beginPath(); g.moveTo(x, ay); g.lineTo(x - sw, sy); g.lineTo(x - sw * .35, sy - h * .016); g.lineTo(x, sy + h * .012); g.lineTo(x + sw * .4, sy - h * .014); g.lineTo(x + sw, sy); g.closePath(); g.fill();
+    }
+  }
+  // The white stag, side on and facing left. (x, y) is the ground under its middle, s its length.
+  // o.head lifts the head (0 to 1), o.step swings the legs, o.ear and o.tail twitch, o.flip faces it right.
+  // o.doe draws a brown doe instead: no antlers, bigger ears.
+  function hcStag(g, x, y, s, o) {
+    o = o || {};
+    var night = o.night, doe = o.doe;
+    var body = doe ? (night ? '#A07E77' : '#B98A5E') : night ? '#ECE6F5' : HC.stag;
+    var shade = doe ? (night ? '#7C5E60' : '#8E6646') : night ? '#C2B8DA' : HC.stagShade;
+    var pale = doe ? (night ? '#D9C9C2' : '#F4EADF') : night ? '#FFFFFF' : '#FFFFFF';
+    var leg = s * .5, bh = s * .3, bt = y - leg - bh, look = clamp(o.head || 0, 0, 1), sw = Math.sin(o.step || 0) * s * .05;
+    function P(pts, col) { g.fillStyle = col; g.beginPath(); g.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); g.fill(); }
+    g.save(); g.translate(x, 0); if (o.flip) g.scale(-1, 1);
+    if (o.glow) { var gc = bt - s * .05, gl = g.createRadialGradient(-s * .1, gc, 0, -s * .1, gc, s); gl.addColorStop(0, 'rgba(255,250,230,' + (.42 * o.glow) + ')'); gl.addColorStop(1, 'rgba(255,250,230,0)'); g.fillStyle = gl; g.beginPath(); g.arc(-s * .1, gc, s, 0, TAU); g.fill(); }
+    function legAt(lx, swing, col) {
+      P([lx - s * .04, bt + bh * .7, lx + s * .035, bt + bh * .7, lx + s * .02 + swing, y - s * .03, lx - s * .02 + swing, y - s * .03], col);
+      g.fillStyle = '#5E5566'; g.fillRect(lx - s * .024 + swing, y - s * .035, s * .048, s * .035);
+    }
+    legAt(s * .3, -sw, shade); legAt(-s * .26, sw, shade); legAt(s * .38, sw, body); legAt(-s * .18, -sw, body);
+    // the body: a little hump at the shoulder, a round rump, the belly in shade
+    P([-s * .42, bt + bh * .3, -s * .3, bt, -s * .1, bt + bh * .08, s * .34, bt + bh * .02, s * .48, bt + bh * .3, s * .44, bt + bh * .9, -s * .36, bt + bh, -s * .44, bt + bh * .62], body);
+    P([-s * .44, bt + bh * .62, s * .46, bt + bh * .6, s * .44, bt + bh * .9, -s * .36, bt + bh], shade);
+    P([s * .44, bt + bh * .06, s * .52, bt - bh * (.05 + (o.tail || 0) * .35), s * .5, bt + bh * .3], pale); // the tail
+    // the neck, leaning forward, and the head
+    var hx = -s * .5, hy = bt - s * (.14 + .1 * look);
+    P([-s * .24, bt + bh * .04, -s * .43, bt + bh * .6, hx - s * .05, hy + s * .1, hx + s * .08, hy - s * .01], body);
+    P([-s * .43, bt + bh * .6, hx - s * .05, hy + s * .1, hx - s * .01, hy + s * .12, -s * .36, bt + bh * .55], shade);
+    P([hx + s * .09, hy - s * .02, hx - s * .14, hy + s * .05, hx - s * .16, hy + s * .09, hx + s * .02, hy + s * .12], body);
+    P([hx - s * .16, hy + s * .09, hx + s * .02, hy + s * .12, hx - s * .02, hy + s * .085], shade);
+    P([hx - s * .16, hy + s * .05, hx - s * .12, hy + s * .045, hx - s * .12, hy + s * .085, hx - s * .16, hy + s * .09], '#3D3346'); // the nose
+    var el = doe ? 1.45 : 1, et = (o.ear || 0) * .05;
+    P([hx + s * .05, hy, hx + s * (.07 + .12 * el), hy - s * (.04 * el + et), hx + s * .1, hy + s * .045], body);
+    P([hx + s * .07, hy + s * .005, hx + s * (.07 + .1 * el), hy - s * (.03 * el + et), hx + s * .095, hy + s * .03], pale);
+    g.fillStyle = '#3D3346'; g.beginPath(); g.arc(hx - s * .02, hy + s * .035, Math.max(1, s * .014), 0, TAU); g.fill();
+    if (!doe) { // the antlers: two beams back and up, three tines each
+      g.strokeStyle = night ? '#F1EAF8' : '#F3EBDD'; g.lineWidth = Math.max(1.3, s * .024); g.lineCap = 'round'; g.lineJoin = 'round';
+      [[0, 1], [s * .04, .82]].forEach(function (b) {
+        var bx = hx + s * .04 + b[0], by = hy - s * .01, k = b[1];
+        g.beginPath();
+        g.moveTo(bx, by); g.lineTo(bx + s * .05 * k, by - s * .12 * k); g.lineTo(bx + s * .14 * k, by - s * .24 * k); g.lineTo(bx + s * .2 * k, by - s * .3 * k);
+        g.moveTo(bx + s * .02 * k, by - s * .06 * k); g.lineTo(bx - s * .06 * k, by - s * .12 * k);
+        g.moveTo(bx + s * .05 * k, by - s * .12 * k); g.lineTo(bx - s * .01 * k, by - s * .22 * k);
+        g.moveTo(bx + s * .14 * k, by - s * .24 * k); g.lineTo(bx + s * .1 * k, by - s * .33 * k);
+        g.stroke();
+      });
+      g.lineCap = 'butt';
+    }
+    g.restore();
+  }
+  // A hunter with googly eyes, from the front. (x, y) is between the boots, s the hunter's height.
+  // o.eyes is where each pupil has rolled to ([[x, y], [x, y]], -1 to 1 each way; o.eye for both),
+  // o.mouth how far the mouth is open (0 to 1), o.gun tips the flintlock, o.tag a name over the head.
+  function hcHunter(g, x, y, s, o) {
+    o = o || {};
+    var u = s / 100, coat = o.coat || HC.coat, dark = o.dark || HC.coatDark;
+    g.save(); g.translate(x, y); if (o.lean) g.rotate(o.lean);
+    if (o.long) { g.fillStyle = 'rgba(70,90,170,.16)'; g.beginPath(); g.moveTo(-14 * u, 0); g.lineTo(14 * u, 0); g.lineTo((14 + 60 * o.long) * u, 22 * o.long * u); g.lineTo((-2 + 60 * o.long) * u, 26 * o.long * u); g.closePath(); g.fill(); }
+    g.fillStyle = 'rgba(60,70,120,.16)'; g.beginPath(); g.ellipse(0, 0, 22 * u, 4 * u, 0, 0, TAU); g.fill();
+    g.fillStyle = '#4A3528'; g.fillRect(-14 * u, -6 * u, 11 * u, 6 * u); g.fillRect(3 * u, -6 * u, 11 * u, 6 * u);
+    g.fillStyle = HC.pants; g.fillRect(-13 * u, -40 * u, 10 * u, 35 * u); g.fillRect(3 * u, -40 * u, 10 * u, 35 * u);
+    g.fillStyle = coat; g.fillRect(-17 * u, -72 * u, 34 * u, 36 * u);
+    g.fillStyle = dark; g.fillRect(5 * u, -72 * u, 12 * u, 36 * u);
+    g.fillStyle = '#3B2B24'; g.fillRect(-17 * u, -45 * u, 34 * u, 5 * u);
+    g.fillStyle = HC.skin; g.fillRect(-11 * u, -94 * u, 22 * u, 22 * u);
+    g.fillStyle = 'rgba(30,40,60,.12)'; g.fillRect(4 * u, -94 * u, 7 * u, 22 * u);
+    g.fillStyle = coat; g.fillRect(-12 * u, -102 * u, 24 * u, 10 * u);
+    g.fillStyle = dark; g.fillRect(-12 * u, -94 * u, 31 * u, 3.4 * u);
+    var E = o.eyes || [o.eye || [0, 0], o.eye || [0, 0]];
+    for (var e = 0; e < 2; e++) {
+      var cx = (e ? 5.6 : -5.6) * u, cy = -85.5 * u, pe = E[e];
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 4.8 * u, 0, TAU); g.fill();
+      g.strokeStyle = HC.ink; g.lineWidth = Math.max(1, u); g.stroke();
+      g.fillStyle = '#1C1920'; g.beginPath(); g.arc(cx + pe[0] * 2.3 * u, cy + pe[1] * 2.3 * u, 2.2 * u, 0, TAU); g.fill();
+    }
+    g.fillStyle = '#5A3340'; g.beginPath(); g.ellipse(0, -77.5 * u, 2.6 * u, (1.3 + 2 * clamp(+o.mouth || 0, 0, 1)) * u, 0, 0, TAU); g.fill();
+    g.save(); g.translate(2 * u, -55 * u); g.rotate(-2.3 + (o.gun || 0));
+    g.fillStyle = '#6E4630'; g.beginPath(); g.moveTo(-24 * u, -4 * u); g.lineTo(6 * u, -3 * u); g.lineTo(6 * u, 3 * u); g.lineTo(-24 * u, 6 * u); g.closePath(); g.fill();
+    g.fillStyle = '#4A4E57'; g.fillRect(4 * u, -2.2 * u, 56 * u, 4.4 * u);
+    g.fillStyle = '#2E3138'; g.fillRect(58 * u, -2.6 * u, 3 * u, 5.2 * u);
+    g.fillStyle = '#8C8F99'; g.fillRect(-2 * u, -4.6 * u, 6 * u, 2.6 * u);
+    g.restore();
+    g.fillStyle = dark; g.beginPath(); g.arc(-9 * u, -61 * u, 5 * u, 0, TAU); g.arc(9 * u, -51 * u, 5 * u, 0, TAU); g.fill();
+    if (o.tag) {
+      var fs = Math.max(9, 13 * u);
+      g.font = '700 ' + fs.toFixed(1) + 'px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+      g.strokeStyle = 'rgba(30,27,34,.85)'; g.lineWidth = Math.max(2, fs * .22); g.strokeText(o.tag, 0, -110 * u);
+      g.fillStyle = '#fff'; g.fillText(o.tag, 0, -110 * u);
+    }
+    g.restore();
+  }
+  // The paper target: (x, y) the middle of the black, r the outer ring. holes in units of r.
+  var BLACK = .32;
+  function hcTarget(g, x, y, r, holes, night) {
+    g.fillStyle = night ? '#5A3E39' : '#7A5038'; g.fillRect(x - r * .11, y + r * 1.02, r * .22, r * 2.4);
+    g.fillStyle = 'rgba(40,50,90,.14)'; g.fillRect(x - r * 1.06 + r * .08, y - r * 1.06 + r * .1, r * 2.12, r * 2.12);
+    g.fillStyle = night ? '#E6DCCB' : '#FBF4E4'; g.fillRect(x - r * 1.06, y - r * 1.06, r * 2.12, r * 2.12);
+    g.strokeStyle = HC.ink; g.lineWidth = Math.max(1, r * .032);
+    [1, .78, .55].forEach(function (k) { g.beginPath(); g.arc(x, y, r * k, 0, TAU); g.stroke(); });
+    g.fillStyle = HC.ink; g.beginPath(); g.arc(x, y, r * BLACK, 0, TAU); g.fill();
+    g.strokeStyle = night ? '#E6DCCB' : '#FBF4E4'; g.lineWidth = Math.max(1, r * .024); g.beginPath(); g.arc(x, y, r * BLACK * .5, 0, TAU); g.stroke();
+    (holes || []).forEach(function (h) {
+      var hr = Math.max(1.8, r * .05), hx = x + h.x * r, hy = y + h.y * r;
+      g.fillStyle = h.inBlack ? (night ? '#CFC3DD' : '#E3EBF8') : '#1C181F'; g.beginPath(); g.arc(hx, hy, hr, 0, TAU); g.fill();
+      g.strokeStyle = h.inBlack ? 'rgba(255,255,255,.55)' : 'rgba(110,80,50,.5)'; g.lineWidth = 1; g.stroke();
+    });
+  }
+  // The cabin: red walls, a snowy roof and a chimney. (x, y) is the middle of its foot, w its width.
+  // Returns where the chimney's top is, for the smoke.
+  function hcCabin(g, x, y, w, night) {
+    var h = w * .5, rh = w * .3, ew = w * .62;
+    g.fillStyle = 'rgba(40,50,110,.14)'; g.beginPath(); g.ellipse(x + w * .18, y, w * .66, w * .07, 0, 0, TAU); g.fill();
+    g.fillStyle = night ? '#8E3E55' : '#BF4B43'; g.fillRect(x - w / 2, y - h, w, h);
+    g.fillStyle = night ? '#6C2E46' : '#9A3A34'; g.fillRect(x + w * .14, y - h, w * .36, h);
+    g.fillStyle = night ? '#3B2433' : '#5A2A26'; g.fillRect(x - w * .1, y - h * .64, w * .16, h * .64);
+    g.fillStyle = night ? '#FFD98A' : '#CFE3F5'; g.fillRect(x - w * .38, y - h * .7, w * .17, h * .3);
+    g.fillStyle = night ? '#FFE9B0' : '#EEF5FC'; g.fillRect(x - w * .38, y - h * .7, w * .17, h * .07);
+    var cx = x + w * .26, cy = y - h - rh * 1.25;
+    g.fillStyle = night ? '#6B5A6E' : '#8C7A72'; g.fillRect(cx - w * .045, cy, w * .09, rh * .7);
+    g.fillStyle = night ? '#E9E2F4' : '#FFFFFF'; g.fillRect(cx - w * .055, cy - w * .02, w * .11, w * .035);
+    g.fillStyle = night ? '#E9E2F4' : '#FFFFFF';
+    g.beginPath(); g.moveTo(x - ew, y - h + w * .02); g.lineTo(x - w * .16, y - h - rh); g.lineTo(x + w * .16, y - h - rh); g.lineTo(x + ew, y - h + w * .02); g.closePath(); g.fill();
+    g.fillStyle = night ? '#C7BCDD' : '#D5E1F3';
+    g.beginPath(); g.moveTo(x + w * .16, y - h - rh); g.lineTo(x + ew, y - h + w * .02); g.lineTo(x + w * .14, y - h + w * .02); g.closePath(); g.fill();
+    g.fillStyle = night ? '#4A2A3E' : '#6E3530'; g.fillRect(x - w / 2, y - h + w * .02, w, w * .025);
+    return { x: cx, y: cy - w * .02 };
+  }
+  K.hc = { C: HC, pine: hcPine, stag: hcStag, hunter: hcHunter, target: hcTarget, cabin: hcCabin };
+
+  // The toy: the hands follow you on springs, a little late and a little past, and drift on their own.
+  // Hold to steady them (for about three seconds, then your heart takes over). Let go to fire: the pan
+  // flashes, the shot follows 120 ms later from wherever the barrel points by then, and the smoke hides
+  // the paper. Load again before the next one. The secret: three in the black on one paper.
+  function halfcocked(host, opts) {
+    return runner(host, function (S) {
+      var o = S.opts, W = 0, H = 0, horizon = 0, small = 1;
+      var tgt = { x: 0, y: 0, r: 0 }, base = { x: 0, y: 0 }, want = null, drag = null;
+      var hand = { x: 0, y: 0, vx: 0, vy: 0 }, held = false, heldT = 0, breath = 1, saidBreathe = false;
+      var state = 'ready', stT = 0, flinch = null, flashT = 0, kick = 0, cap = '', capT = 0;
+      var holes = [], blackN = 0, smoke = [], puffs = [], shots = 0, verdict = null, verdictT = 0;
+      var stag = { on: false, x: 0, t: 0 };
+      var ph = [rnd(0, TAU), rnd(0, TAU), rnd(0, TAU), rnd(0, TAU)];
+      var flakes = []; for (var i = 0; i < 46; i++) flakes.push({ x: Math.random(), y: Math.random(), r: rnd(.7, 2), v: rnd(.025, .07), w: rnd(0, TAU) });
+      var far = []; for (var j = 0; j < 26; j++) far.push({ x: Math.random(), h: rnd(.6, 1.15) });
+      far.sort(function (a, b) { return a.x - b.x; });
+      S.cv.style.touchAction = 'none'; S.cv.style.cursor = 'none';
+      function dims() {
+        W = S.W; H = S.H; horizon = H * .5; small = Math.min(W, H);
+        tgt.r = clamp(small * .1, 17, 44); tgt.x = W * .42; tgt.y = horizon + (H - horizon) * .08;
+        base.x = W * .9; base.y = H * 1.08;
+        if (!want) { hand.x = tgt.x + tgt.r * 2.6; hand.y = tgt.y - tgt.r * 1.6; }
+      }
+      dims();
+      function say(t, d) { cap = t; capT = d || 2.8; }
+      function sway(t) {
+        var A = clamp(small * .03, 5, 13) * breath;
+        return { x: A * (Math.sin(t * .9 + ph[0]) * .62 + Math.sin(t * 1.83 + ph[1]) * .28 + Math.sin(t * 3.7 + ph[2]) * .1),
+                 y: A * (Math.sin(t * .71 + ph[3]) * .58 + Math.sin(t * 1.47 + ph[0]) * .3 + Math.sin(t * 3.1 + ph[1]) * .12) };
+      }
+      function aim() { var sw = sway(S.t); return { x: hand.x + sw.x, y: hand.y + sw.y }; }
+      function barrel() { // the line from the stock at the bottom right to where the hands point
+        var m = aim(), dx = m.x - base.x, dy = m.y - base.y, L = Math.sqrt(dx * dx + dy * dy) || 1, len = L * (1 - kick * .1);
+        return { x: base.x + dx / L * len, y: base.y + dy / L * len, ux: dx / L, uy: dy / L, len: len };
+      }
+      function press(x, y) {
+        if (x != null) want = { x: x, y: y };
+        if (state === 'ready') { held = true; heldT = 0; saidBreathe = false; }
+        else held = 'dry'; // still loading, or the smoke hasn't cleared
+      }
+      function release() {
+        if (held === 'dry') { held = false; K.sfx('click'); say('Click. Half-cocked. You were still loading.'); return; }
+        if (!held) return;
+        held = false;
+        if (state !== 'ready') return;
+        var snatch = clamp((.16 - heldT) / .16, 0, 1); // a snatched pull jerks the muzzle low and left
+        flinch = snatch > 0 ? { x: -snatch * tgt.r * .8, y: snatch * tgt.r * 1.1, k: snatch } : null;
+        state = 'flash'; stT = 0; flashT = .16; K.sfx('flint');
+      }
+      function discharge() {
+        var m = aim(), mz = barrel(), line;
+        if (flinch) { m.x += flinch.x; m.y += flinch.y; }
+        shots++; kick = 1; hand.vy -= small * 3.4; hand.vx += small * .9; K.sfx('bang');
+        for (var i = 0; i < 14; i++) { // a cloud of smoke at the muzzle that hides the paper for a moment
+          var back = rnd(0, .35);
+          smoke.push({ x: mz.x - mz.ux * mz.len * back + rnd(-10, 10), y: mz.y - mz.uy * mz.len * back + rnd(-8, 8), r: small * rnd(.06, .1), vx: rnd(-22, 22), vy: -rnd(6, 22), life: 1, a: rnd(.6, .85) });
+        }
+        var dx = (m.x - tgt.x) / tgt.r, dy = (m.y - tgt.y) / tgt.r, d = Math.sqrt(dx * dx + dy * dy);
+        if (Math.max(Math.abs(dx), Math.abs(dy)) <= 1.06) {
+          var inBlack = d <= BLACK;
+          holes.push({ x: dx, y: dy, inBlack: inBlack });
+          if (inBlack) { blackN++; line = blackN === 1 ? 'In the black.' : blackN === 2 ? 'In the black again. Show-off.' : 'Three in the black.'; }
+          else if (d <= .55) line = 'Close. The paper felt that one.';
+          else if (d <= 1) line = 'You winged the paper.';
+          else line = 'On the paper. Just about.';
+        } else if (m.y > horizon) { puffs.push({ x: m.x, y: m.y, t: 0 }); line = 'The snow takes another one.'; }
+        else line = 'Over the top. The trees thank you.';
+        if (flinch && flinch.k > .3) line = 'You flinched at the flash. ' + line;
+        verdict = line; verdictT = .8; // said once the smoke thins
+        flinch = null; state = 'smoke'; stT = 0;
+      }
+      return {
+        resize: function () { dims(); },
+        step: function (dt) {
+          var tx = want ? want.x : tgt.x + tgt.r * 2.6, ty = want ? want.y : tgt.y - tgt.r * 1.6;
+          var k = 150, c = 2 * .62 * Math.sqrt(k);
+          hand.vx += (k * (tx - hand.x) - c * hand.vx) * dt; hand.vy += (k * (ty - hand.y) - c * hand.vy) * dt;
+          hand.x += hand.vx * dt; hand.y += hand.vy * dt;
+          if (held === true) {
+            heldT += dt;
+            var calm = heldT < 3 ? .28 : Math.min(1.7, .28 + (heldT - 3) * .36);
+            breath += (calm - breath) * Math.min(1, dt * 6);
+            if (heldT > 3.7 && !saidBreathe) { saidBreathe = true; say('Breathe. Your heart has opinions.'); }
+          } else breath += (1 - breath) * Math.min(1, dt * 1.4);
+          if (state === 'flash') { stT += dt; if (stT >= .12) discharge(); }
+          else if (state === 'smoke') { stT += dt; if (stT >= .85) { state = 'loading'; stT = 0; K.sfx('rod'); } }
+          else if (state === 'loading') {
+            stT += dt;
+            if (stT >= 1.35) {
+              state = 'ready'; stT = 0; K.sfx('click');
+              if (holes.length >= 9) { holes = []; blackN = 0; say('A fresh target.'); }
+            }
+          }
+          flashT = Math.max(0, flashT - dt); kick = Math.max(0, kick - dt * 2.4); capT = Math.max(0, capT - dt);
+          if (verdict) {
+            verdictT -= dt;
+            if (verdictT <= 0) {
+              say(verdict); verdict = null;
+              if (blackN >= 3 && !stag.on) {
+                stag.on = true; stag.t = 0; stag.x = W + small * .3;
+                secretCard(S, 'halfcocked', 'Three in the black. The white stag came out to see.');
+              }
+            }
+          }
+          for (var i = smoke.length - 1; i >= 0; i--) { var p = smoke[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(.25, dt); p.vy = p.vy * Math.pow(.3, dt) - 6 * dt; p.r += small * .07 * dt; p.life -= dt * .62; if (p.life <= 0) smoke.splice(i, 1); }
+          for (var q = puffs.length - 1; q >= 0; q--) { puffs[q].t += dt; if (puffs[q].t > 1.2) puffs.splice(q, 1); }
+          flakes.forEach(function (f) { f.y += f.v * dt; f.x += Math.sin(S.t * .8 + f.w) * .004 * dt; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } });
+          if (stag.on) { stag.t += dt; var goal = W * .76; stag.x += (goal - stag.x) * Math.min(1, dt * .9); }
+        },
+        // With a mouse the hands go where the pointer is. On a phone a finger would hide the paper,
+        // so a drag moves the hands from wherever they are, the way the mouse does in the game.
+        move: function (x, y) {
+          if (!K.touch) want = { x: x, y: y };
+          else if (S.down && drag) want = { x: clamp(drag.wx + x - drag.x, 0, W), y: clamp(drag.wy + y - drag.y, 0, H) };
+        },
+        tap: function (x, y) {
+          if (K.touch) { var w = want || { x: hand.x, y: hand.y }; drag = { x: x, y: y, wx: w.x, wy: w.y }; press(); }
+          else press(x, y);
+          return true;
+        },
+        up: function () { drag = null; release(); },
+        key: function (e, down) {
+          var key = e.key, onPage = e.target === document.body || e.target === S.cv || S.host.contains(e.target);
+          if ((key === ' ' || key === 'Enter') && onPage) { if (down && !e.repeat) press(); else if (!down) release(); return true; }
+          var st = small * .05, cur = want || { x: hand.x, y: hand.y };
+          if (!down) return /^Arrow/.test(key);
+          if (key === 'ArrowLeft') want = { x: cur.x - st, y: cur.y }; else if (key === 'ArrowRight') want = { x: cur.x + st, y: cur.y };
+          else if (key === 'ArrowUp') want = { x: cur.x, y: cur.y - st }; else if (key === 'ArrowDown') want = { x: cur.x, y: cur.y + st };
+          else return false;
+          want.x = clamp(want.x, 0, W); want.y = clamp(want.y, 0, H);
+          return true;
+        },
+        draw: function (g) {
+          var night = K.night, sk = night ? HC.dusk : HC.day;
+          if (o.bg !== false) {
+            var gr = g.createLinearGradient(0, 0, 0, horizon);
+            gr.addColorStop(0, sk[0]); gr.addColorStop(.62, sk[1]); gr.addColorStop(1, sk[2]);
+            g.fillStyle = gr; g.fillRect(0, 0, W, horizon + 1);
+            if (night) { g.fillStyle = CREAM; for (var s = 0; s < 34; s++) { var sx = (s * 97 % 101) / 101 * W, sy = (s * 53 % 89) / 89 * horizon * .8; g.globalAlpha = .35 + .35 * Math.sin(S.t * 1.3 + s); g.beginPath(); g.arc(sx, sy, s % 3 ? .9 : 1.4, 0, TAU); g.fill(); } g.globalAlpha = 1; }
+            else { var sun = g.createRadialGradient(W * .16, horizon * .3, 0, W * .16, horizon * .3, small * .2); sun.addColorStop(0, 'rgba(255,248,214,.95)'); sun.addColorStop(.25, 'rgba(255,248,214,.7)'); sun.addColorStop(1, 'rgba(255,248,214,0)'); g.fillStyle = sun; g.fillRect(0, 0, W, horizon); }
+            g.fillStyle = night ? '#9E93C4' : '#C9DAF2';
+            g.beginPath(); g.moveTo(0, horizon); g.lineTo(0, horizon - small * .1); g.lineTo(W * .22, horizon - small * .17); g.lineTo(W * .46, horizon - small * .08); g.lineTo(W * .7, horizon - small * .2); g.lineTo(W, horizon - small * .09); g.lineTo(W, horizon); g.closePath(); g.fill();
+            far.forEach(function (f) { hcPine(g, f.x * W, horizon + 2, small * .085 * f.h, night); });
+            var sg = g.createLinearGradient(0, horizon, 0, H);
+            sg.addColorStop(0, night ? '#CDBFE0' : '#E4ECF9'); sg.addColorStop(1, night ? '#E7DDF1' : '#FBFCFF');
+            g.fillStyle = sg; g.fillRect(0, horizon, W, H - horizon);
+            g.fillStyle = night ? 'rgba(90,70,150,.16)' : 'rgba(120,150,210,.16)';
+            g.beginPath(); g.ellipse(tgt.x + tgt.r * 1.6, tgt.y + tgt.r * 3.4, tgt.r * 3.2, tgt.r * .3, -.08, 0, TAU); g.fill();
+            hcPine(g, W * .07, horizon + small * .3, small * .62, night);
+            hcPine(g, W * .2, horizon + small * .12, small * .42, night);
+            hcPine(g, W * .97, horizon + small * .2, small * .5, night);
+          }
+          if (stag.on) hcStag(g, stag.x, horizon + small * .06, small * .19, { night: night, head: .5 + .5 * Math.sin(stag.t * .7), step: stag.x - W * .76 > 2 ? stag.t * 9 : 0, ear: Math.max(0, Math.sin(stag.t * 2.3)), glow: night ? 1 : .5 });
+          hcTarget(g, tgt.x, tgt.y, tgt.r, holes, night);
+          puffs.forEach(function (p) { var a = 1 - p.t / 1.2; g.fillStyle = 'rgba(255,255,255,' + (.85 * a) + ')'; g.beginPath(); g.arc(p.x, p.y - p.t * 10, 3 + p.t * 14, 0, TAU); g.arc(p.x + 6 + p.t * 8, p.y - 2, 2 + p.t * 9, 0, TAU); g.fill(); });
+          g.fillStyle = '#fff';
+          flakes.forEach(function (f) { g.globalAlpha = .75; g.beginPath(); g.arc(f.x * W, f.y * H, f.r, 0, TAU); g.fill(); });
+          g.globalAlpha = 1;
+          // the flintlock: a walnut stock from the bottom right, the iron barrel, and the lock
+          var b = barrel(), nx = -b.uy, ny = b.ux, kx = kick * small * .05, ky = kick * small * .04;
+          var bx = base.x + kx, by = base.y + ky, tx = b.x + kx, ty = b.y + ky, w0 = small * .085, w1 = small * .022;
+          var mx = bx + (tx - bx) * .38, my = by + (ty - by) * .38;
+          g.fillStyle = '#6B4029';
+          g.beginPath(); g.moveTo(bx + nx * w0, by + ny * w0); g.lineTo(mx + nx * w0 * .55, my + ny * w0 * .55); g.lineTo(mx - nx * w0 * .55, my - ny * w0 * .55); g.lineTo(bx - nx * w0, by - ny * w0); g.closePath(); g.fill();
+          g.fillStyle = '#8A5636'; g.beginPath(); g.moveTo(bx + nx * w0 * .55, by + ny * w0 * .55); g.lineTo(mx + nx * w0 * .3, my + ny * w0 * .3); g.lineTo(mx, my); g.lineTo(bx, by); g.closePath(); g.fill();
+          g.fillStyle = '#41454E';
+          g.beginPath(); g.moveTo(mx + nx * w1 * 1.3, my + ny * w1 * 1.3); g.lineTo(tx + nx * w1 * .7, ty + ny * w1 * .7); g.lineTo(tx - nx * w1 * .7, ty - ny * w1 * .7); g.lineTo(mx - nx * w1 * 1.3, my - ny * w1 * 1.3); g.closePath(); g.fill();
+          g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = Math.max(1, w1 * .4);
+          g.beginPath(); g.moveTo(mx + nx * w1 * .6, my + ny * w1 * .6); g.lineTo(tx + nx * w1 * .35, ty + ny * w1 * .35); g.stroke();
+          g.fillStyle = '#D9B36A'; g.beginPath(); g.arc(tx + nx * w1 * .9, ty + ny * w1 * .9, Math.max(1.4, w1 * .45), 0, TAU); g.fill(); // the front bead
+          if (state === 'loading') { // the ramrod, down the barrel and out again
+            var rp = Math.abs(Math.sin(stT / 1.35 * Math.PI * 2)), out = small * (.04 + .16 * rp);
+            g.strokeStyle = '#C9A26B'; g.lineWidth = Math.max(1.4, w1 * .5); g.lineCap = 'round';
+            g.beginPath(); g.moveTo(tx - b.ux * small * .02, ty - b.uy * small * .02); g.lineTo(tx + b.ux * out, ty + b.uy * out); g.stroke(); g.lineCap = 'butt';
+          }
+          var lx = bx + (tx - bx) * .3 + nx * w0 * .55, ly = by + (ty - by) * .3 + ny * w0 * .55; // the lock, and its hammer
+          g.fillStyle = '#8C8F99'; g.beginPath(); g.arc(lx, ly, small * .022, 0, TAU); g.fill();
+          var cocked = state === 'ready' ? 1 : state === 'loading' ? .5 : 0, ha = Math.atan2(b.uy, b.ux) + Math.PI * (.62 + .28 * cocked);
+          g.strokeStyle = '#5E616B'; g.lineWidth = Math.max(2, small * .012); g.lineCap = 'round';
+          g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + Math.cos(ha) * small * .045, ly + Math.sin(ha) * small * .045); g.stroke(); g.lineCap = 'butt';
+          if (flashT > 0) { // the pan's flash: the one red in the game
+            var fa = flashT / .16, fl = g.createRadialGradient(lx, ly, 0, lx, ly, small * .16);
+            fl.addColorStop(0, 'rgba(255,236,170,' + fa + ')'); fl.addColorStop(.35, 'rgba(255,120,60,' + (.8 * fa) + ')'); fl.addColorStop(1, 'rgba(220,40,40,0)');
+            g.fillStyle = fl; g.beginPath(); g.arc(lx, ly, small * .16, 0, TAU); g.fill();
+            var eg = g.createRadialGradient(W / 2, H / 2, small * .35, W / 2, H / 2, Math.max(W, H) * .75);
+            eg.addColorStop(0, 'rgba(220,40,40,0)'); eg.addColorStop(1, 'rgba(220,40,40,' + (.38 * fa) + ')');
+            g.fillStyle = eg; g.fillRect(0, 0, W, H);
+          }
+          smoke.forEach(function (p) {
+            var sm = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+            sm.addColorStop(0, 'rgba(246,244,250,' + (p.a * p.life) + ')'); sm.addColorStop(1, 'rgba(236,234,244,0)');
+            g.fillStyle = sm; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill();
+          });
+          if (capT > 0 && cap) {
+            var fs = clamp(W / 32, 12, 17), a = Math.min(1, capT * 2);
+            g.font = '600 ' + fs + 'px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+            g.globalAlpha = a; g.strokeStyle = PLUM; g.lineWidth = Math.max(3, fs * .28); g.strokeText(cap, W / 2, H - fs * 1.1);
+            g.fillStyle = CREAM; g.fillText(cap, W / 2, H - fs * 1.1); g.globalAlpha = 1;
+          }
+        },
+        peek: function () { return { state: state, holes: holes.length, black: blackN, breath: breath, aim: aim(), stag: stag.on, shots: shots, tgt: tgt, say: capT > 0 ? cap : '' }; }
+      };
+    }, opts);
+  }
+
+  K.toys = { squish: squish, ember: ember, rattlecup: rattlecup, rollaway: rollaway, halfcocked: halfcocked };
 })();

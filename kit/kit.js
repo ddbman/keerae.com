@@ -33,24 +33,26 @@
     { id: 'squish', name: 'Squish n Pops', kind: 'Bubble-splitting arcade for phones',
       status: '<b>Out now on iPhone.</b> Free. On Steam 9 March 2027.', statusText: 'Out now on iPhone. Free. On Steam 9 March 2027.',
       short: 'On iPhone', hint: 'Tap a bubble. It splits in two. Pop every last one.', color: '#A6E9C6', deep: '#171A2E',
-      links: [['https://apps.apple.com/app/squish-n-pops/id6822392757', 'Get it on the App Store'], ['https://misterdinguz.itch.io/squish-n-pops', 'Or play the demo on itch.io']] },
+      links: [['https://apps.apple.com/app/squish-n-pops/id6822392757', 'Get it on the App Store'], ['https://store.steampowered.com/app/5594030/SQUISH_N_POPS/', 'Wishlist it on Steam'], ['https://misterdinguz.itch.io/squish-n-pops', 'Or play the demo on itch.io']] },
     { id: 'ember', name: 'Into Ember Depths', kind: 'Online bullet-hell action RPG',
-      status: '<b>Playable in your browser.</b> And on CrazyGames now too.', statusText: 'Playable in your browser. And on CrazyGames now too.',
+      status: '<b>Playable in your browser.</b> Free on Steam in March 2027.', statusText: 'Playable in your browser. Free on Steam in March 2027.',
       short: 'Playable in browser', hint: 'The bosses wake up. Click one. Or just don\u2019t get hit.', color: '#FFB37A', deep: '#0A0812',
-      links: [['https://emberdepths.keerae.com/', 'Play it in your browser'], ['https://www.crazygames.com/game/into-ember-depths', 'Or play it on CrazyGames']] },
+      links: [['https://emberdepths.keerae.com/', 'Play it in your browser'], ['https://store.steampowered.com/app/5613090/Into_Ember_Depths/', 'Wishlist it on Steam'], ['https://www.crazygames.com/game/into-ember-depths', 'Or play it on CrazyGames']] },
     { id: 'rattlecup', name: 'Rattlecup', kind: 'Liar’s dice roguelike for phones and Steam',
-      status: '<b>The demo’s out.</b> Floor one, free in your browser.', statusText: 'The demo’s out. Floor one, free in your browser.',
+      status: '<b>The demo’s out.</b> Free in your browser, on a phone or a computer. Coming to Steam.', statusText: 'The demo’s out. Free in your browser, on a phone or a computer. Coming to Steam.',
       short: 'Free demo', hint: 'A candle and five dice. Tap them to throw again. Ones are wild.', color: '#E9C46A', deep: '#062B24',
       links: [['https://misterdinguz.itch.io/rattlecup', 'Play the demo on itch.io']] },
     { id: 'rollaway', name: 'Squish on a Roll', kind: '3D tilt platformer for phones', anchor: 'n-squish-on-a-roll',
-      status: '<b>Coming to iPhone on December 10.</b> Free. The World 1 demo’s out now.', statusText: 'Coming to iPhone on December 10. Free. The World 1 demo’s out now.',
+      status: '<b>On iPhone December 10.</b> Free. Apple said yes, and it’s coming to Steam too.', statusText: 'On iPhone December 10. Free. Apple said yes, and it’s coming to Steam too.',
       short: 'Dec 10', hint: 'Tilt, or use the arrow keys. Tap Squish to hop. Try not to fall.', color: '#9FD98A', deep: '#7D6BC9',
-      link: 'https://misterdinguz.itch.io/squish-on-a-roll', linkText: 'Play the demo on itch.io' }
+      link: 'https://misterdinguz.itch.io/squish-on-a-roll', linkText: 'Play the demo on itch.io' },
+    { id: 'halfcocked', name: 'Half-Cocked', kind: 'Co-op flintlock hunting game for Steam', anchor: 'n-half-cocked',
+      status: '<b>Coming to Steam in Early Access.</b> Hunt with up to three friends.', statusText: 'Coming to Steam in Early Access. Hunt with up to three friends.',
+      short: 'Coming to Steam', hint: 'Hold to steady your hands. Let go to fire. Three in the black.', hintTouch: 'Drag to aim. Hold still to steady your hands, and let go to fire. Three in the black.', color: '#A9D2FF', deep: '#2F4F8F' }
   ];
   K.game = function (id) { for (var i = 0; i < K.GAMES.length; i++) if (K.GAMES[i].id === id) return K.GAMES[i]; return null; };
   K.SEALED = [
-    { id: 'u5', name: 'Untitled 5', why: 'Has a playable demo now. Still keeping it to myself.' },
-    { id: 'u6', name: 'Untitled 6', why: 'This one too. A demo and everything.' },
+    { id: 'u6', name: 'Untitled 6', why: 'Has a playable demo now. Still keeping it to myself.' },
     { id: 'u7', name: 'Untitled 7', why: 'Got a real name since last time. That’s all you get.' }
   ];
 
@@ -157,6 +159,10 @@
     thud: function (a) { tone('sine', 150 + a * 40, 52, .24, .34 + a * .12); noise(.12, .3, 900, 160, 1.4); },
     sneeze: function () { tone('sine', 300, 620, .45, .18, 0, 4); noise(.38, .7, 3200, 500, .6, .48); tone('sine', 520, 140, .25, .3, .48); },
     hum: function () { tone('sine', 392, 392, .5, .12); tone('sine', 494, 494, .5, .1, .12); },
+    click: function () { noise(.03, .5, 4200, 2600, 6); tone('square', 1800, 900, .03, .05); },
+    flint: function () { noise(.16, .45, 5200, 1800, .9); },
+    bang: function () { tone('sine', 120, 38, .55, .55); noise(.5, .75, 1400, 120, .7); noise(.9, .25, 600, 90, .5, .05); },
+    rod: function () { noise(.32, .18, 2400, 3600, 8); noise(.28, .16, 3600, 2200, 8, .36); },
     secret: function () { [1047, 1319, 1568, 2093].forEach(function (f, i) { tone('sine', f, f, .34, .17, i * .08); tone('triangle', f * 2, f * 2, .2, .035, i * .08 + .02); }); }
   };
   K.sfx = function (name, a) {
@@ -418,9 +424,11 @@
 
   // ------------------------------------------------------------ secrets
   // One hidden thing in each toy. Which ones were found stays in this browser only.
-  // Finding all four earns Squish a party at the top of the page (keerae-party: due, then done).
-  K.SECRETS = { squish: 'Clean sweep', ember: 'Untouchable', rattlecup: 'Five of a kind', rollaway: 'Ten in a row' };
-  var SECRET_IDS = ['squish', 'ember', 'rattlecup', 'rollaway'];
+  // Finding every one earns Squish a party at the top of the page (keerae-party: due, then done).
+  // Half-Cocked's came on 2026-12-06: a visitor who had all four finds the fifth for a second party.
+  K.SECRETS = { squish: 'Clean sweep', ember: 'Untouchable', rattlecup: 'Five of a kind', rollaway: 'Ten in a row', halfcocked: 'Steady hands' };
+  var SECRET_IDS = ['squish', 'ember', 'rattlecup', 'rollaway', 'halfcocked'];
+  K.NUM = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
   var found = (function () {
     try { var a = JSON.parse(store('local', 'keerae-secrets') || '[]'); return Array.isArray(a) ? a.filter(function (id) { return SECRET_IDS.indexOf(id) > -1; }) : []; }
     catch (e) { return []; }

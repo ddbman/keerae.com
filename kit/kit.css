@@ -272,6 +272,7 @@ button { font: inherit; color: inherit; }
 #normal a.n-chan span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 #normal a.n-chan span + span { opacity: 1; }
 #normal .n-play { font-size: 18px; padding: 11px 18px; background: var(--c, var(--mint)); }
+#normal .n-callout .n-mail + .n-mail { margin-left: 10px; font-size: 18px; padding: 11px 18px; } /* a second way in, beside the first */
 #normal .n-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 26px 0 70px; font-size: 15px; opacity: .8; border-top: 2px solid rgba(75, 58, 90, .12); }
 @media (max-width: 760px) {
   #normal { font-size: 17px; }
