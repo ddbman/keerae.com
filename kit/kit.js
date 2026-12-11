@@ -43,9 +43,9 @@
       short: 'Free demo', hint: 'A candle and five dice. Tap them to throw again. Ones are wild.', color: '#E9C46A', deep: '#062B24',
       links: [['https://misterdinguz.itch.io/rattlecup', 'Play the demo on itch.io']] },
     { id: 'rollaway', name: 'Squish on a Roll', kind: '3D tilt platformer for phones', anchor: 'n-squish-on-a-roll',
-      status: '<b>On iPhone December 10.</b> Free. Apple said yes, and it’s coming to Steam too.', statusText: 'On iPhone December 10. Free. Apple said yes, and it’s coming to Steam too.',
-      short: 'Dec 10', hint: 'Tilt, or use the arrow keys. Tap Squish to hop. Try not to fall.', color: '#9FD98A', deep: '#7D6BC9',
-      link: 'https://misterdinguz.itch.io/squish-on-a-roll', linkText: 'Play the demo on itch.io' },
+      status: '<b>Free on iPhone.</b> Android and Steam to follow.', statusText: 'Free on iPhone. Android and Steam to follow.',
+      short: 'On iPhone', hint: 'Tilt, or use the arrow keys. Tap Squish to hop. Try not to fall.', color: '#9FD98A', deep: '#7D6BC9',
+      links: [['https://apps.apple.com/app/id6830826800', 'View on the App Store'], ['https://misterdinguz.itch.io/squish-on-a-roll', 'Play the demo on itch.io']] },
     { id: 'halfcocked', name: 'Half-Cocked', kind: 'Co-op flintlock hunting game for Steam', anchor: 'n-half-cocked',
       status: '<b>Coming to Steam in Early Access.</b> Hunt with up to three friends.', statusText: 'Coming to Steam in Early Access. Hunt with up to three friends.',
       short: 'Coming to Steam', hint: 'Hold to steady your hands. Let go to fire. Three in the black.', hintTouch: 'Drag to aim. Hold still to steady your hands, and let go to fire. Three in the black.', color: '#A9D2FF', deep: '#2F4F8F' }
