@@ -30,10 +30,10 @@
   K.HEADLINE = 'I make games, or at least I try :D';
   K.EMAIL = 'help@keerae.com';
   K.GAMES = [
-    { id: 'squish', name: 'Squish n Pops', kind: 'Bubble-splitting arcade for phones',
-      status: '<b>Out now on iPhone.</b> Free. On Steam 9 March 2027.', statusText: 'Out now on iPhone. Free. On Steam 9 March 2027.',
-      short: 'On iPhone', hint: 'Tap a bubble. It splits in two. Pop every last one.', color: '#A6E9C6', deep: '#171A2E',
-      links: [['https://apps.apple.com/app/squish-n-pops/id6822392757', 'Get it on the App Store'], ['https://store.steampowered.com/app/5594030/SQUISH_N_POPS/', 'Wishlist it on Steam'], ['https://misterdinguz.itch.io/squish-n-pops', 'Or play the demo on itch.io']] },
+    { id: 'squish', name: 'Squish n Pops', kind: 'Bubble-splitting arcade',
+      status: '<b>Out now on Steam.</b> Also free on iPhone.', statusText: 'Out now on Steam. Also free on iPhone.',
+      short: 'Steam & iPhone', hint: 'Tap a bubble. It splits in two. Pop every last one.', color: '#A6E9C6', deep: '#171A2E',
+      links: [['https://apps.apple.com/app/squish-n-pops/id6822392757', 'Get it on the App Store'], ['https://store.steampowered.com/app/5594030/SQUISH_N_POPS/', 'View on Steam'], ['https://misterdinguz.itch.io/squish-n-pops', 'Or play the demo on itch.io']] },
     { id: 'ember', name: 'Into Ember Depths', kind: 'Online bullet-hell action RPG',
       status: '<b>Playable in your browser.</b> Free on Steam in March 2027.', statusText: 'Playable in your browser. Free on Steam in March 2027.',
       short: 'Playable in browser', hint: 'The bosses wake up. Click one. Or just don\u2019t get hit.', color: '#FFB37A', deep: '#0A0812',
