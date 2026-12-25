@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 157" width="640" height="314" role="img" aria-label="Ember Depths">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff6c7"/><stop offset=".32" stop-color="#ffe59d"/><stop offset=".54" stop-color="#ffc163"/>
+      <stop offset=".55" stop-color="#ffac47"/><stop offset=".85" stop-color="#ff852f"/><stop offset="1" stop-color="#ec5725"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fffbe5"/><stop offset=".42" stop-color="#ffe5a4"/><stop offset=".65" stop-color="#ffcd6c"/><stop offset="1" stop-color="#faa341"/>
+    </linearGradient>
+    <path id="e" d="M0 0H42V15L34 7H17V25H29L35 20V37L29 32H17V52H34L44 42 41 60H0L5 54V6Z"/>
+    <path id="m" d="M0 0H17L30 31 42 0H59L54 6V54L59 60H38L42 54V19L28 51 13 19V54L18 60H0L5 54V6Z"/>
+    <path id="b" fill-rule="evenodd" d="M0 0H33L44 9V21L36 28 46 35V50L35 60H0L5 54V6ZM17 7V25H27L32 20V12L27 7ZM17 32V53H28L34 47V38L28 32Z"/>
+    <path id="r" fill-rule="evenodd" d="M0 0H33L44 9V24L34 33H32L44 54 52 63 37 60 22 34H17V54L22 60H0L5 54V6ZM17 7V27H26L32 21V12L27 7Z"/>
+    <path id="d" fill-rule="evenodd" d="M0 0H31L46 13V47L31 60H0L5 54V6ZM17 7V53H25L34 44V16L25 7Z"/>
+    <path id="p" fill-rule="evenodd" d="M0 0H33L44 10V26L33 36H17V54L22 60H0L5 54V6ZM17 7V29H26L32 23V13L26 7Z"/>
+    <path id="t" d="M0 0H46L48 17 39 7H29V55L34 60H12L17 55V7H7L-2 17Z"/>
+    <path id="h" d="M0 0H22L17 6V25H34V6L29 0H51L46 6V54L51 60H29L34 54V32H17V54L22 60H0L5 54V6Z"/>
+    <path id="s" d="M43 0V16L34 7H18L13 12V17L19 22 35 29 44 38V50L33 60H1L0 42 11 53H26L32 48V43L26 38 10 31 1 22V10L12 0Z"/>
+    <g id="ember" transform="translate(13 6) scale(1.11 1)">
+      <use xlink:href="#e" transform="translate(0 -4) scale(1 1.1)"/>
+      <use xlink:href="#m" x="47"/><use xlink:href="#b" x="110"/><use xlink:href="#e" x="160"/>
+      <use xlink:href="#r" transform="translate(207 -4) scale(1 1.05)"/>
+    </g>
+    <g id="depths" transform="translate(12 76)">
+      <use xlink:href="#d" transform="translate(0 -3) scale(1 1.11)"/>
+      <use xlink:href="#e" x="50"/><use xlink:href="#p" x="97"/>
+      <use xlink:href="#t" x="146"/><use xlink:href="#h" x="195"/>
+      <use xlink:href="#s" transform="translate(251 -3) scale(1 1.11)"/>
+    </g>
+    <g id="title"><use xlink:href="#ember"/><use xlink:href="#depths"/></g>
+  </defs>
+  <g stroke-linejoin="bevel">
+    <use xlink:href="#title" stroke="#050d1b" stroke-width="6" fill="#231626" y="3"/>
+    <use xlink:href="#title" stroke="#8e390e" stroke-width="2" fill="#a94312" y="3"/>
+    <use xlink:href="#title" stroke="#391822" stroke-width="2" fill="#511f1b" y="1.5"/>
+    <use xlink:href="#title" stroke="#fff2be" stroke-width=".7" fill="#fff4c6"/>
+    <use xlink:href="#ember" fill="url(#sky)" y="1.35"/>
+    <use xlink:href="#depths" fill="url(#sun)" y="1.25"/>
+  </g>
+  <path d="M44 145L145 144 152 146 145 148ZM276 145L175 144 168 146 175 148Z" fill="#df8c37"/>
+  <path d="M160 136L166 146 160 156 154 146Z" fill="#ffd780"/>
+  <path d="M160 140L163 146 160 152 157 146Z" fill="#ee6021"/>
+</svg>

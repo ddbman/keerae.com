@@ -39,7 +39,7 @@
       short: 'Out now, free', hint: 'The bosses wake up. Click one. Or just don\u2019t get hit.', color: '#FFB37A', deep: '#0A0812',
       links: [['https://store.steampowered.com/app/5613090/Into_Ember_Depths/', 'Play free on Steam'], ['https://emberdepths.keerae.com/', 'Play it in your browser']] },
     { id: 'rattlecup', name: 'Rattlecup', kind: 'Liar’s dice roguelike for phones and Steam',
-      status: '<b>Coming to Steam in January 2027.</b> The demo’s free in your browser.', statusText: 'Coming to Steam in January 2027. The demo’s free in your browser.',
+      status: '<b>On Steam January 5.</b> The demo’s free in your browser.', statusText: 'On Steam January 5. The demo’s free in your browser.',
       short: 'Free demo', hint: 'A candle and five dice. Tap them to throw again. Ones are wild.', color: '#E9C46A', deep: '#062B24',
       links: [['https://store.steampowered.com/app/5764240/Rattlecup/', 'Wishlist it on Steam'], ['https://misterdinguz.itch.io/rattlecup', 'Play the demo on itch.io']] },
     { id: 'rollaway', name: 'Squish on a Roll', kind: '3D tilt platformer for phones', anchor: 'n-squish-on-a-roll',
@@ -47,8 +47,9 @@
       short: 'On iPhone', hint: 'Tilt, or use the arrow keys. Tap Squish to hop. Try not to fall.', color: '#9FD98A', deep: '#7D6BC9',
       links: [['https://apps.apple.com/app/id6830826800', 'Get it on the App Store'], ['https://store.steampowered.com/app/5764250/Squish_on_a_Roll/', 'Wishlist it on Steam'], ['https://misterdinguz.itch.io/squish-on-a-roll', 'Or play the demo on itch.io']] },
     { id: 'halfcocked', name: 'Half-Cocked', kind: 'Co-op flintlock hunting game for Steam', anchor: 'n-half-cocked',
-      status: '<b>Coming to Steam in Early Access.</b> Hunt with up to three friends.', statusText: 'Coming to Steam in Early Access. Hunt with up to three friends.',
-      short: 'Coming to Steam', hint: 'Hold to steady your hands. Let go to fire. Three in the black.', hintTouch: 'Drag to aim. Hold still to steady your hands, and let go to fire. Three in the black.', color: '#A9D2FF', deep: '#2F4F8F' }
+      status: '<b>Steam Early Access, January 7.</b> Hunt with up to three friends.', statusText: 'Steam Early Access, January 7. Hunt with up to three friends.',
+      short: 'January 7', hint: 'Hold to steady your hands. Let go to fire. Three in the black.', hintTouch: 'Drag to aim. Hold still to steady your hands, and let go to fire. Three in the black.', color: '#A9D2FF', deep: '#2F4F8F',
+      links: [['https://store.steampowered.com/app/5764230/HalfCocked/', 'Wishlist it on Steam']] }
   ];
   K.game = function (id) { for (var i = 0; i < K.GAMES.length; i++) if (K.GAMES[i].id === id) return K.GAMES[i]; return null; };
   K.SEALED = [
@@ -194,7 +195,7 @@
   // ------------------------------------------------------------ images
   var imgs = {};
   K.img = function (name) {
-    if (!imgs[name]) { var im = new Image(); im.decoding = 'async'; im.src = (window.KIT_ASSETS && window.KIT_ASSETS[name]) || ('img/' + name); imgs[name] = im; }
+    if (!imgs[name]) { var im = new Image(); im.decoding = 'async'; im.src = (window.KIT_ASSETS && window.KIT_ASSETS[name]) || ((window.KIT_BASE || '') + 'img/' + name); imgs[name] = im; }
     return imgs[name];
   };
 
