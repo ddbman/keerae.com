@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/dynapuff.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kit/kit.css?v=2026-12-06a">
-<script src="kit/kit.js?v=2026-12-12a"></script>
+<link rel="stylesheet" href="kit/kit.css?v=2026-12-25a">
+<script src="kit/kit.js?v=2026-12-25a"></script>
 <script src="kit/toys.js?v=2026-12-06a"></script>
 <style>
 /* ===================================================================
@@ -294,7 +294,7 @@
 .dream-link:active { transform: translateY(2px) scale(1.05, .92); transition-duration: .08s; }
 .dream-link:focus-visible { outline-offset: 4px; border-radius: 999px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 22px; width: var(--wrap); margin: 0 auto; padding: 80px 0 96px; font: 500 15px/1.4 var(--ui); color: var(--ink-2); }
-.foot-normal { padding: 6px 4px; border: 0; background: none; color: var(--ink); font: 600 15px/1.2 var(--ui); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+.foot-normal { min-height: 44px; padding: 6px 4px; border: 0; background: none; color: var(--ink); font: 600 15px/1.2 var(--ui); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
 .foot-normal:hover { text-decoration-color: var(--pink); }
 
 /* ------------------------------------------------ smaller screens */
@@ -347,6 +347,7 @@
   <div class="drift" aria-hidden="true"><div id="clouds"></div><div class="sparks" id="sparks"></div></div>
   <div class="trail" id="trail" aria-hidden="true"><svg id="trail-svg" width="0" height="0"><path id="trail-path" d="M0 0"/></svg></div>
 
+  <div role="main" class="w-main">
   <header class="hero" id="hero">
     <svg class="hero-moon" id="hero-moon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
     <div class="hero-title" id="hero-title">
@@ -381,6 +382,7 @@
     <a class="hi-mail" id="hi-mail" href="mailto:help@keerae.com"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="3" y="6.5" width="22" height="15.5" rx="4" fill="#FFF6E5" stroke="#4B3A5A" stroke-width="2.4"/><path d="M5.5 9.5L14 15.5L22.5 9.5" fill="none" stroke="#4B3A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hi-mail-t">help@keerae.com</span></a>
   </section>
 
+  </div>
   <footer class="foot">
     <span>&copy; <span id="yr">2026</span> KEERAE</span>
     <span>No trackers. Nothing here phones home.</span>
@@ -392,7 +394,7 @@
   <header class="n-top">
     <div class="n-wrap">
       <span class="k-wordmark" aria-label="KEERAE"><span>K</span><span>E</span><span>E</span><span>R</span><span>A</span><span>E</span></span>
-      <nav aria-label="Sections"><a href="#n-squish">Squish n Pops</a><a href="#n-ember">Into Ember Depths</a><a href="#n-rattlecup">Rattlecup</a><a href="#n-squish-on-a-roll">Squish on a Roll</a><a href="#n-half-cocked">Half-Cocked</a><a href="#n-hi">Say hi</a></nav>
+      <nav aria-label="Sections"><a href="#n-squish">Squish N Pops</a><a href="#n-ember">Into Ember Depths</a><a href="#n-rattlecup">Rattlecup</a><a href="#n-squish-on-a-roll">Squish on a Roll</a><a href="#n-half-cocked">Half-Cocked</a><a href="#n-hi">Say hi</a></nav>
       <button class="n-weird" type="button">Make it weird again</button>
     </div>
   </header>
@@ -400,11 +402,11 @@
     <section class="n-hero">
       <div>
         <h1>I make games, or at least I try :D</h1>
-        <p>Seven of them going at once right now, on phones and desktops and in a browser. Five are far enough along that I&rsquo;m happy to put them in front of you. Two of those are on iPhone now. Squish n Pops is out on Steam, and the other four are headed there. The other two really aren&rsquo;t ready, so I left them out.</p>
+        <p>Seven of them going at once right now, on phones and desktops and in a browser. Five are far enough along that I&rsquo;m happy to put them in front of you. Two of those are on iPhone now. Squish N Pops and Into Ember Depths are out on Steam, and the other three are headed there. The other two really aren&rsquo;t ready, so I left them out.</p>
         <p>The bubble game and the bullet hell look nothing like each other, and that&rsquo;s deliberate. I&rsquo;d rather each game just look like itself.</p>
         <ul class="n-index">
-          <li><a href="#n-squish" style="--c:#A6E9C6"><span class="dot"></span><span><span class="nm">Squish n Pops</span><span class="kd">Bubble-splitting arcade, 400 levels</span></span><span class="k-chip">Steam &amp; iPhone</span></a></li>
-          <li><a href="#n-ember" style="--c:#FFB37A"><span class="dot"></span><span><span class="nm">Into Ember Depths</span><span class="kd">Online bullet-hell action RPG</span></span><span class="k-chip">Playable in browser</span></a></li>
+          <li><a href="#n-squish" style="--c:#A6E9C6"><span class="dot"></span><span><span class="nm">Squish N Pops</span><span class="kd">Bubble-splitting arcade, 400 levels</span></span><span class="k-chip">Steam &amp; iPhone</span></a></li>
+          <li><a href="#n-ember" style="--c:#FFB37A"><span class="dot"></span><span><span class="nm">Into Ember Depths</span><span class="kd">Online bullet-hell action RPG</span></span><span class="k-chip">Out now, free</span></a></li>
           <li><a href="#n-rattlecup" style="--c:#E9C46A"><span class="dot"></span><span><span class="nm">Rattlecup</span><span class="kd">Liar&rsquo;s dice roguelike, phones and Steam</span></span><span class="k-chip">Free demo</span></a></li>
           <li><a href="#n-squish-on-a-roll" style="--c:#9FD98A"><span class="dot"></span><span><span class="nm">Squish on a Roll</span><span class="kd">3D tilt platformer, iOS and Android</span></span><span class="k-chip">On iPhone</span></a></li>
           <li><a href="#n-half-cocked" style="--c:#A9D2FF"><span class="dot"></span><span><span class="nm">Half-Cocked</span><span class="kd">Co-op flintlock hunting, up to four players</span></span><span class="k-chip">Coming to Steam</span></a></li>
@@ -415,10 +417,10 @@
     </section>
 
     <section class="n-game" id="n-squish" style="--c:#A6E9C6">
-      <div class="n-head"><h2>Squish n Pops</h2><span class="n-st"><b>Out now on Steam.</b> Also free on iPhone.</span></div>
+      <div class="n-head"><h2>Squish N Pops</h2><span class="n-st"><b>Out now on Steam.</b> Also free on iPhone.</span></div>
       <p>Hold your phone sideways. Tilt to steer, tap to fire. Every hit splits a bubble into two smaller ones, so a good shot basically hands you two new problems. Clear the screen and you&rsquo;re out.</p>
-      <div class="n-callout"><b>It&rsquo;s out on iPhone. Free.</b><p>All 400 levels, and 1.3 just came out. Two phones on the same Wi-Fi can play together now, and there are 21 new looks in the SHOP. It&rsquo;s free with ads. Now and then one plays between levels, never during one, and REMOVE ADS turns them off for good. Got an Android phone? I need testers on Google Play for two weeks, so <a href="mailto:help@keerae.com?subject=Android%20tester">email me</a> and I&rsquo;ll add you. The Steam edition is out now and has no ads. The free ten-level demo still runs right in your browser <a href="https://misterdinguz.itch.io/squish-n-pops">on itch.io</a>.</p><a class="n-mail n-play" href="https://apps.apple.com/app/squish-n-pops/id6822392757">Get it on the App Store</a><a class="n-mail" href="https://store.steampowered.com/app/5594030/SQUISH_N_POPS/">View on Steam</a></div>
-      <div class="n-shots"><img src="img/squish-starfall.webp" width="1200" height="552" loading="lazy" alt="Squish n Pops level 25, STARFALL: a full moon over the mountains, two yellow bubbles and a crowd of small pink ones, and the marshmallow firing a wire of stars. Across the top, the score, COMBO x2, the level and the candy jar."></div>
+      <div class="n-callout"><b>It&rsquo;s out on iPhone. Free.</b><p>All 400 levels, and 1.6 just came out with new places to pop in and a whole new soundtrack. Two phones on the same Wi-Fi can play together too. It&rsquo;s free with ads. Now and then one plays between levels, never during one, and REMOVE ADS turns them off for good. Got an Android phone? I need testers on Google Play for two weeks, so <a href="mailto:help@keerae.com?subject=Android%20tester">email me</a> and I&rsquo;ll add you. The Steam edition is out now and has no ads. The free ten-level demo still runs right in your browser <a href="https://misterdinguz.itch.io/squish-n-pops">on itch.io</a>.</p><a class="n-mail n-play" href="https://apps.apple.com/app/squish-n-pops/id6822392757">Get it on the App Store</a><a class="n-mail" href="https://store.steampowered.com/app/5594030/SQUISH_N_POPS/">View on Steam</a></div>
+      <div class="n-shots"><img src="img/squish-starfall.webp" width="1200" height="552" loading="lazy" alt="Squish N Pops level 25, STARFALL: a full moon over the mountains, two yellow bubbles and a crowd of small pink ones, and the marshmallow firing a wire of stars. Across the top, the score, COMBO x2, the level and the candy jar."></div>
       <p class="n-cap">This is STARFALL, the end of act one. Every pop spills candy into the jar up top. Fill it and you hit FEVER.</p>
       <div class="n-shots two"><img src="img/squish-fever.webp" width="800" height="370" loading="lazy" alt="FEVER: a rainbow wire shooting up through three yellow bubbles while confetti flies and the edges of the screen glow."><img src="img/squish-level-up.webp" width="800" height="370" loading="lazy" alt="LEVEL UP! over golden rays, with three stars for CLEAR, NO HITS and SHARP AIM, and a new wire trail unlocked."></div>
       <div class="n-body">
@@ -442,9 +444,9 @@
     </section>
 
     <section class="n-game" id="n-ember" style="--c:#FFB37A">
-      <div class="n-head"><h2>Into Ember Depths</h2><span class="n-st"><b>Playable in your browser.</b> Free on Steam in March 2027.</span></div>
+      <div class="n-head"><h2>Into Ember Depths</h2><span class="n-st"><b>Out now.</b> Free on Steam, or in your browser.</span></div>
       <p>An online bullet-hell action RPG on an island. The coast is easy, and it gets harder the higher you climb toward the volcano in the middle. Play the island long enough and four Titans wake up. Win the finale and the volcano opens the way down into the Descent, which doesn&rsquo;t end.</p>
-      <div class="n-callout"><b>It&rsquo;s playable in your browser now.</b><p>Still in development, so expect it to change as I go. It&rsquo;s on <a href="https://www.crazygames.com/game/into-ember-depths">CrazyGames</a> too, and it&rsquo;s all one server, so everybody plays together wherever they start. The first season, the Kindling, starts December 7 and runs to March 6. And it&rsquo;s coming to Steam in March 2027, free, so you can wishlist it there now.</p><a class="n-mail n-play" href="https://emberdepths.keerae.com/">Play it in your browser</a><a class="n-mail" href="https://store.steampowered.com/app/5613090/Into_Ember_Depths/">Wishlist it on Steam</a></div>
+      <div class="n-callout"><b>It&rsquo;s out on Steam. Free.</b><p>I&rsquo;m still adding to it, so expect it to change. It&rsquo;s all one server, so everybody plays together whether they&rsquo;re on Steam or in a browser. The first season, the Kindling, is on now and runs to March 6.</p><a class="n-mail n-play" href="https://store.steampowered.com/app/5613090/Into_Ember_Depths/">Play free on Steam</a><a class="n-mail" href="https://emberdepths.keerae.com/">Play it in your browser</a></div>
       <div class="n-shots"><img src="img/ember-walking-mountain.webp" width="1200" height="675" loading="lazy" alt="Into Ember Depths, the Walking Mountain world event in the Ashlands. A huge stone beast with glowing orange cracks walks over the cracked grey ground while three heroes fire up at it, and the banner says A leg breaks! Three to go. Top left, Break its legs 1/4 and 9:41 left."></div>
       <p class="n-cap">The Walking Mountain. It wakes up as a world event, everybody on the island piles on, and you have to break all four of its legs.</p>
       <div class="n-shots two"><img src="img/ember-island.webp" width="800" height="450" loading="lazy" alt="The island&rsquo;s map. Shoreline around the edge, then Greenlands, Dustlands, Blighted Forest and Ashlands, climbing to Obsidian Reach in the middle, with today&rsquo;s requests listed beside it."><img src="img/ember-town.webp" width="800" height="450" loading="lazy" alt="The town, packed with players and villagers with their names over their heads. Cottages with green, red, yellow and blue roofs, a market square, the Lantern bottom left and the Hall of Legends bottom right."></div>
@@ -455,7 +457,7 @@
         <div>
           <p class="n-note">Pretty much everything got redone in October. The rings are gone, so now it&rsquo;s one island with rivers, lava, roads and waystones. Every region has its own foes, and every attack has a tell before it lands. There are live events like the Ember Tide and a mountain that walks, a dash and an ultimate for every class, and a town full of villagers who remember you.</p>
           <p class="n-note">Then November brought two more updates. There&rsquo;s a new opening, a last stand in the Caldera and then a walk up the shore to town. Every hero gets chapters, vows and feats that pay titles. Odval&rsquo;s Forge melts down, rerolls and even engraves your gear. You get your own room in the Lantern, with stones for your fallen heroes and trophies from your bosses, and other players can drop by. And you can plug in a controller now.</p>
-          <p class="n-note">And it hasn&rsquo;t slowed down. You can team up in a party of up to four now, and go fishing with Tam in town. Five of the dungeons got foes of their own, twenty new ones, and every dungeon&rsquo;s shots do a thing of their own as they fly. There are seven more sets of named items, a moth that finds loot for you and a golem that carries one more thing. Your heroes stand on a stage when you pick one, and you can try a class out in the yard before you unlock it. Then the first season starts on December 7. Nothing you own resets. It just adds a track of looks you earn by playing, and a board.</p>
+          <p class="n-note">And it hasn&rsquo;t slowed down. You can team up in a party of up to four now, and go fishing with Tam in town. Five of the dungeons got foes of their own, twenty new ones, and every dungeon&rsquo;s shots do a thing of their own as they fly. There are seven more sets of named items, a moth that finds loot for you and a golem that carries one more thing. Your heroes stand on a stage when you pick one, and you can try a class out in the yard before you unlock it. Then the first season started on December 7. Nothing you own resets. It just adds a track of looks you earn by playing, and a board.</p>
           <ul class="n-tags"><li>Electron</li><li>Node.js</li><li>Canvas2D</li><li>ES modules</li><li>WebSockets</li><li>No build step</li></ul>
         </div>
         <dl>
@@ -466,15 +468,15 @@
           <div><dt>Online</dt><dd>One server, with desktop and browser players on the same wire. The finale takes up to 30 at once.</dd></div>
           <div><dt>Parties</dt><dd>Up to four. A card shows everyone&rsquo;s health and where they are, and an arrow points to anyone off your screen.</dd></div>
           <div><dt>Season</dt><dd>The Kindling, December 7 to March 6. Nothing resets. Just looks to earn, and a board.</dd></div>
-          <div><dt>Next</dt><dd>Steam in March 2027, free, where all 28 feats are achievements too.</dd></div>
+          <div><dt>Steam</dt><dd>Out now and free, and all 28 feats are achievements there.</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="n-game" id="n-rattlecup" style="--c:#E9C46A">
-      <div class="n-head"><h2>Rattlecup</h2><span class="n-st"><b>The demo&rsquo;s out.</b> Free in your browser. The full game is coming to Steam, iPhone and Android.</span></div>
+      <div class="n-head"><h2>Rattlecup</h2><span class="n-st"><b>The demo&rsquo;s out.</b> Free in your browser. The full game comes to Steam in January 2027.</span></div>
       <p>A liar&rsquo;s dice roguelike. One rule does all the heavy lifting here. Are they telling the truth, or do I call them a liar? That question carries a whole run. Three floors of a crooked gambling house, your dice are your build, and every claim that misses gets paid out of your own health.</p>
-      <div class="n-callout"><b>The demo&rsquo;s out on itch.io. Free.</b><p>All of floor one, with all four characters, right in your browser. It&rsquo;s had two updates since it went up. There&rsquo;s a tutorial you can skip and a clearer map, and on a computer it goes widescreen now. The full game is coming to Steam, iPhone and Android.</p><a class="n-mail n-play" href="https://misterdinguz.itch.io/rattlecup">Play the demo on itch.io</a></div>
+      <div class="n-callout"><b>The demo&rsquo;s out on itch.io. Free.</b><p>All of floor one, with all four characters, right in your browser. It&rsquo;s had two updates since it went up. There&rsquo;s a tutorial you can skip and a clearer map, and on a computer it goes widescreen now. The full game comes to Steam in January 2027, and to iPhone once Apple approves it.</p><a class="n-mail n-play" href="https://store.steampowered.com/app/5764240/Rattlecup/">Wishlist it on Steam</a><a class="n-mail" href="https://misterdinguz.itch.io/rattlecup">Play the demo on itch.io</a></div>
       <div class="n-shots four">
         <img src="img/rattlecup-door.webp" width="390" height="847" loading="lazy" alt="Rattlecup&rsquo;s door: a face in a gold frame over navy velvet, two dice and a candle, the RATTLECUP wordmark, and NEW RUN, SEEDED RUN and MULTIPLAYER, with today&rsquo;s run at the bottom.">
         <img src="img/rattlecup-who.webp" width="390" height="847" loading="lazy" alt="Choosing who you play: the Gambler, luck and rerolls, who starts with Rabbit&rsquo;s Foot and a bag of ten dice, at House Edge 0, with the other three characters along the bottom.">
@@ -500,16 +502,16 @@
           <div><dt>Opponents</dt><dd>Six AI personalities, plus bosses that bend the rules. The Pit Boss, the Auditor, the Blind King.</dd></div>
           <div><dt>Multiplayer</dt><dd>Two to six phones on the same Wi-Fi. No run, just the bar game, and whoever loses owes the table.</dd></div>
           <div><dt>Builds</dt><dd>Running on an iPhone and an Android phone since September. In the browser for the demo, on a phone or a computer, and on desktop for Steam.</dd></div>
-          <div><dt>Next</dt><dd>Steam, iPhone and Android. Dates once the store pages are up.</dd></div>
+          <div><dt>Next</dt><dd>Steam in January 2027. iPhone and Android to follow.</dd></div>
         </dl>
       </div>
     </section>
 
     <span id="n-rollaway" style="display:block"></span><!-- the working title, so links from before the name still land on it -->
     <section class="n-game" id="n-squish-on-a-roll" style="--c:#9FD98A">
-      <div class="n-head"><h2>Squish on a Roll</h2><span class="n-st"><b>Free on iPhone.</b> Android and Steam to follow.</span></div>
+      <div class="n-head"><h2>Squish on a Roll</h2><span class="n-st"><b>Free on iPhone.</b> Coming to Steam in January 2027.</span></div>
       <p>A 3D platformer you play with your whole phone. Tilt it to roll Squish, flick it upward to jump. Every stage has a clock that starts the moment you move, so a faster run is always one more try away.</p>
-      <div class="n-callout"><b>The full game is free on the App Store.</b><p>Seven worlds, 67 stages and seven bosses, with four moves to find along the way. There&rsquo;s a daily challenge, Mirror mode, and a story told in pictures with two endings. An ad only plays if you pick one to get lives back. It&rsquo;s coming to Steam too, and Android follows once its test on Google Play is done. Got an Android phone? I need testers for two weeks, so <a href="mailto:help@keerae.com?subject=Squish%20on%20a%20Roll%20Android%20tester">email me</a> and I&rsquo;ll add you. The free browser demo is still on itch.io.</p><a class="n-mail n-play" href="https://apps.apple.com/app/id6830826800">View on the App Store</a><a class="n-mail" href="https://misterdinguz.itch.io/squish-on-a-roll">Play the demo on itch.io</a></div>
+      <div class="n-callout"><b>The full game is free on the App Store.</b><p>Seven worlds, 67 stages and seven bosses, with four moves to find along the way. There&rsquo;s a daily challenge, Mirror mode, and a story told in pictures with two endings. An ad only plays if you pick one to get lives back. It comes to Steam in January 2027, and Android follows once its test on Google Play is done. Got an Android phone? I need testers for two weeks, so <a href="mailto:help@keerae.com?subject=Squish%20on%20a%20Roll%20Android%20tester">email me</a> and I&rsquo;ll add you. The free browser demo is still on itch.io.</p><a class="n-mail n-play" href="https://apps.apple.com/app/id6830826800">Get it on the App Store</a><a class="n-mail" href="https://store.steampowered.com/app/5764250/Squish_on_a_Roll/">Wishlist it on Steam</a><a class="n-mail" href="https://misterdinguz.itch.io/squish-on-a-roll">Play the demo on itch.io</a></div>
       <div class="n-shots"><img src="img/rollaway-yeti-king.webp" width="1200" height="675" loading="lazy" alt="Squish on a Roll, the Yeti King&rsquo;s arena: Squish rolling across a frozen floor under a pink sky while the big white Yeti King stands by the far wall with stars spinning round his head. The clock reads 0:15.61, with three hearts top left and THE YETI KING at the bottom."></div>
       <p class="n-cap">The Yeti King, at the top of Frosty Peaks. Every world ends with a boss, and each one plays by its own rules.</p>
       <div class="n-shots two"><img src="img/rollaway-tiny-planets.webp" width="800" height="450" loading="lazy" alt="Squish on top of a tiny round planet ringed with orange spikes, with more little planets floating in a purple sky. The clock reads 0:21.36."><img src="img/rollaway-lantern-road.webp" width="800" height="450" loading="lazy" alt="Squish glowing on a dark stone road at night, lighting the tiles around him, with lanterns along the road and shadow critters waiting in the dark. The clock reads 0:10.81."></div>
@@ -525,7 +527,7 @@
           <div><dt>Bosses</dt><dd>Seven, one at the end of every world.</dd></div>
           <div><dt>Speed</dt><dd>A clock from your first move, splits, a ghost of your best and stars for beating the times.</dd></div>
           <div><dt>Daily</dt><dd>One stage and one twist a day, the same for everyone. Missed days wait in the calendar.</dd></div>
-          <div><dt>Next</dt><dd>Steam, and Google Play once the test is done.</dd></div>
+          <div><dt>Next</dt><dd>Steam in January 2027, and Google Play once the test is done.</dd></div>
           <div><dt>Press</dt><dd><a href="squish-on-a-roll/press/">The press kit</a>: the icon, screenshots, clips and the facts in one place.</dd></div>
         </dl>
       </div>
@@ -570,9 +572,9 @@
       <table aria-labelledby="n-range-h">
         <thead><tr><th scope="col">Tool</th><th scope="col">Where</th><th scope="col">What I&rsquo;d tell you</th></tr></thead>
         <tbody>
-          <tr><th scope="row">TypeScript + Phaser 3</th><td>Squish n Pops</td><td>The game logic never touches the artwork directly, so I can swap out the sprite art without changing any game code.</td></tr>
-          <tr><th scope="row">Capacitor</th><td>Squish n Pops</td><td>The same web game, wrapped as real iPhone and Android apps. The iPhone one&rsquo;s on the App Store now.</td></tr>
-          <tr><th scope="row">Electron</th><td>Into Ember Depths, Squish n Pops</td><td>It wraps the same code as the browser build, so one codebase ships to both. For an action game that costs you bundle size and memory. I took the trade anyway.</td></tr>
+          <tr><th scope="row">TypeScript + Phaser 3</th><td>Squish N Pops</td><td>The game logic never touches the artwork directly, so I can swap out the sprite art without changing any game code.</td></tr>
+          <tr><th scope="row">Capacitor</th><td>Squish N Pops</td><td>The same web game, wrapped as real iPhone and Android apps. The iPhone one&rsquo;s on the App Store now.</td></tr>
+          <tr><th scope="row">Electron</th><td>Into Ember Depths, Squish N Pops</td><td>It wraps the same code as the browser build, so one codebase ships to both. For an action game that costs you bundle size and memory. I took the trade anyway.</td></tr>
           <tr><th scope="row">Canvas2D, no build step</th><td>Into Ember Depths</td><td>Plain ES modules, served exactly as they are. Nothing to compile means nothing sitting between making a change and seeing it.</td></tr>
           <tr><th scope="row">Node + WebSockets</th><td>Into Ember Depths</td><td>One server, and any mix of desktop and browser players on the same wire.</td></tr>
           <tr><th scope="row">Godot 4 + GDScript</th><td>Rattlecup, Squish on a Roll, Half-Cocked</td><td>Picked it for the scene and component model. All three are on 4.7 now, and none of them moved until its whole test suite came back green.</td></tr>
@@ -597,20 +599,21 @@
     <section class="n-contact" id="n-hi">
       <div>
         <h2>Say hi. I&rsquo;d love to hear from you.</h2>
-        <p>Squish n Pops and Squish on a Roll are on iPhone, and Into Ember Depths is playable in your browser and on CrazyGames. The Squish n Pops, Squish on a Roll and Rattlecup demos are all on itch.io. Got an Android phone? I need testers for Squish n Pops on Google Play, so just say so and I&rsquo;ll add you. Squish n Pops is out on Steam, and you can wishlist Into Ember Depths there now. Want a heads up when the rest show up? Same deal. And if you only want to talk about any of this, that&rsquo;s just as good. I read everything that comes in.</p>
+        <p>Squish N Pops and Squish on a Roll are on iPhone, and Into Ember Depths is out on Steam and in your browser, free. The Squish N Pops, Squish on a Roll and Rattlecup demos are all on itch.io. Got an Android phone? I need testers for Squish N Pops on Google Play, so just say so and I&rsquo;ll add you. Squish N Pops is out on Steam too, and you can wishlist Rattlecup and Squish on a Roll there now. Want a heads up when the rest show up? Same deal. And if you only want to talk about any of this, that&rsquo;s just as good. I read everything that comes in.</p>
         <a class="n-mail" href="mailto:help@keerae.com">help@keerae.com</a>
       </div>
       <div>
         <h3>Where all this will show up</h3>
-        <a class="n-chan" href="https://apps.apple.com/app/squish-n-pops/id6822392757"><span>App Store</span><span>Squish n Pops</span></a>
+        <a class="n-chan" href="https://apps.apple.com/app/squish-n-pops/id6822392757"><span>App Store</span><span>Squish N Pops</span></a>
         <a class="n-chan" href="https://apps.apple.com/app/id6830826800"><span>App Store</span><span>Squish on a Roll</span></a>
-        <a class="n-chan" href="https://misterdinguz.itch.io/"><span>itch.io</span><span>Live, with the Squish n Pops, Squish on a Roll and Rattlecup demos</span></a>
+        <a class="n-chan" href="https://misterdinguz.itch.io/"><span>itch.io</span><span>Live, with the Squish N Pops, Squish on a Roll and Rattlecup demos</span></a>
         <a class="n-chan" href="https://emberdepths.keerae.com/"><span>emberdepths.keerae.com</span><span>Live, Into Ember Depths</span></a>
-        <a class="n-chan" href="https://www.crazygames.com/game/into-ember-depths"><span>CrazyGames</span><span>Live, Into Ember Depths</span></a>
         <a class="n-chan" href="mailto:help@keerae.com?subject=Android%20tester"><span>Google Play</span><span>Testing now. Want in? Email me</span></a>
-        <a class="n-chan" href="https://store.steampowered.com/app/5594030/SQUISH_N_POPS/"><span>Steam</span><span>Squish n Pops, out now</span></a>
-        <a class="n-chan" href="https://store.steampowered.com/app/5613090/Into_Ember_Depths/"><span>Steam</span><span>Into Ember Depths, free in March 2027. Wishlist it now</span></a>
-        <div class="n-chan"><span>Steam</span><span>Half-Cocked, Rattlecup and Squish on a Roll, coming soon</span></div>
+        <a class="n-chan" href="https://store.steampowered.com/app/5594030/SQUISH_N_POPS/"><span>Steam</span><span>Squish N Pops, out now</span></a>
+        <a class="n-chan" href="https://store.steampowered.com/app/5613090/Into_Ember_Depths/"><span>Steam</span><span>Into Ember Depths, out now and free</span></a>
+        <a class="n-chan" href="https://store.steampowered.com/app/5764240/Rattlecup/"><span>Steam</span><span>Rattlecup, January 2027. Wishlist it now</span></a>
+        <a class="n-chan" href="https://store.steampowered.com/app/5764250/Squish_on_a_Roll/"><span>Steam</span><span>Squish on a Roll, January 2027. Wishlist it now</span></a>
+        <div class="n-chan"><span>Steam</span><span>Half-Cocked, coming soon</span></div>
         <div class="n-chan"><span>GitHub</span><span>Not yet live</span></div>
       </div>
     </section>
@@ -893,7 +896,7 @@ KIT.ready(function () {
   }
   function fill(g, d, paint) { var X = d.cw / 2 + 2; g.fillStyle = paint; g.fillRect(-X, -X, 2 * X, 2 * X); }
 
-  // ---- Squish n Pops: navy night, a crescent moon, bubbles with faces
+  // ---- Squish N Pops: navy night, a crescent moon, bubbles with faces
   function initSquish(d) {
     var r = seeded(11), st = [];
     for (var i = 0; i < 52; i++) st.push({ x: r() * 2 - 1, y: r() * 1.55 - 1, r: .6 + r() * 1.3, a: .25 + r() * .55 });
@@ -1197,7 +1200,7 @@ KIT.ready(function () {
     halfcocked: { init: initHC, bg: bgHC, fg: fgHC, night: true }
   };
   var DESC = {
-    squish: 'A dream of Squish n Pops. Smiling bubbles bounce under a crescent moon while Squish watches.',
+    squish: 'A dream of Squish N Pops. Smiling bubbles bounce under a crescent moon while Squish watches.',
     ember: 'A dream of Into Ember Depths. Pixel bosses float down a glowing shaft and fire rings of light.',
     rattlecup: 'A dream of Rattlecup. Three faces in gilt frames, one candle and five bone dice in a velvet room that warms up as the claims climb.',
     rollaway: 'A dream of Squish on a Roll. Squish on a floating grassy island above a sea of clouds.',
@@ -1233,10 +1236,17 @@ KIT.ready(function () {
     };
     d.ctx = d.cv.getContext('2d');
     var sc = SCENES[g.id]; sc.init(d); d.bg = sc.bg; d.fg = sc.fg; d.over = sc.over; d.needs = sc.needs; d.nightBg = !!sc.night;
-    // More info opens the game's part of the plain page. The real demo link, where there is one.
+    // More info opens the game's part of the plain page.
     var act = K.$('.dream-act', sec);
-    act.appendChild(K.makeMore(g.id));
-    (g.links || (g.link ? [[g.link, g.linkText]] : [])).forEach(function (l) { var ln = doc.createElement('a'); ln.className = 'dream-link'; ln.href = l[0]; ln.textContent = l[1]; act.appendChild(ln); });
+    // The first link is the loud one: play it, get it or wishlist it.
+    var links = g.links || (g.link ? [[g.link, g.linkText]] : []);
+    links.forEach(function (l, n) {
+      var ln = doc.createElement('a'); ln.href = l[0];
+      if (n) { ln.className = 'dream-link'; ln.textContent = l[1]; }
+      else { ln.className = 'k-more is-go'; ln.style.setProperty('--c', g.color); ln.innerHTML = '<span></span>'; ln.firstChild.textContent = l[1]; }
+      act.appendChild(ln);
+    });
+    var more = K.makeMore(g.id); if (links.length) more.classList.add('is-quiet'); act.appendChild(more);
     // A tap on the bubble pops it, and a tiny toy of the game runs in its place. The x closes it.
     d.tryBtn = K.$('.dream-try', sec); d.closeBtn = K.$('.dream-close', sec); d.frame = K.$('.dream-frame', sec); d.hint = K.$('.dream-hint', sec);
     d.tryBtn.addEventListener('click', function (e) {

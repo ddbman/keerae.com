@@ -30,22 +30,22 @@
   K.HEADLINE = 'I make games, or at least I try :D';
   K.EMAIL = 'help@keerae.com';
   K.GAMES = [
-    { id: 'squish', name: 'Squish n Pops', kind: 'Bubble-splitting arcade',
+    { id: 'squish', name: 'Squish N Pops', kind: 'Bubble-splitting arcade',
       status: '<b>Out now on Steam.</b> Also free on iPhone.', statusText: 'Out now on Steam. Also free on iPhone.',
       short: 'Steam & iPhone', hint: 'Tap a bubble. It splits in two. Pop every last one.', color: '#A6E9C6', deep: '#171A2E',
       links: [['https://apps.apple.com/app/squish-n-pops/id6822392757', 'Get it on the App Store'], ['https://store.steampowered.com/app/5594030/SQUISH_N_POPS/', 'View on Steam'], ['https://misterdinguz.itch.io/squish-n-pops', 'Or play the demo on itch.io']] },
     { id: 'ember', name: 'Into Ember Depths', kind: 'Online bullet-hell action RPG',
-      status: '<b>Playable in your browser.</b> Free on Steam in March 2027.', statusText: 'Playable in your browser. Free on Steam in March 2027.',
-      short: 'Playable in browser', hint: 'The bosses wake up. Click one. Or just don\u2019t get hit.', color: '#FFB37A', deep: '#0A0812',
-      links: [['https://emberdepths.keerae.com/', 'Play it in your browser'], ['https://store.steampowered.com/app/5613090/Into_Ember_Depths/', 'Wishlist it on Steam'], ['https://www.crazygames.com/game/into-ember-depths', 'Or play it on CrazyGames']] },
+      status: '<b>Out now.</b> Free on Steam, or in your browser.', statusText: 'Out now. Free on Steam, or in your browser.',
+      short: 'Out now, free', hint: 'The bosses wake up. Click one. Or just don\u2019t get hit.', color: '#FFB37A', deep: '#0A0812',
+      links: [['https://store.steampowered.com/app/5613090/Into_Ember_Depths/', 'Play free on Steam'], ['https://emberdepths.keerae.com/', 'Play it in your browser']] },
     { id: 'rattlecup', name: 'Rattlecup', kind: 'Liar’s dice roguelike for phones and Steam',
-      status: '<b>The demo’s out.</b> Free in your browser, on a phone or a computer. Coming to Steam.', statusText: 'The demo’s out. Free in your browser, on a phone or a computer. Coming to Steam.',
+      status: '<b>Coming to Steam in January 2027.</b> The demo’s free in your browser.', statusText: 'Coming to Steam in January 2027. The demo’s free in your browser.',
       short: 'Free demo', hint: 'A candle and five dice. Tap them to throw again. Ones are wild.', color: '#E9C46A', deep: '#062B24',
-      links: [['https://misterdinguz.itch.io/rattlecup', 'Play the demo on itch.io']] },
+      links: [['https://store.steampowered.com/app/5764240/Rattlecup/', 'Wishlist it on Steam'], ['https://misterdinguz.itch.io/rattlecup', 'Play the demo on itch.io']] },
     { id: 'rollaway', name: 'Squish on a Roll', kind: '3D tilt platformer for phones', anchor: 'n-squish-on-a-roll',
-      status: '<b>Free on iPhone.</b> Android and Steam to follow.', statusText: 'Free on iPhone. Android and Steam to follow.',
+      status: '<b>Free on iPhone.</b> Coming to Steam in January 2027.', statusText: 'Free on iPhone. Coming to Steam in January 2027.',
       short: 'On iPhone', hint: 'Tilt, or use the arrow keys. Tap Squish to hop. Try not to fall.', color: '#9FD98A', deep: '#7D6BC9',
-      links: [['https://apps.apple.com/app/id6830826800', 'View on the App Store'], ['https://misterdinguz.itch.io/squish-on-a-roll', 'Play the demo on itch.io']] },
+      links: [['https://apps.apple.com/app/id6830826800', 'Get it on the App Store'], ['https://store.steampowered.com/app/5764250/Squish_on_a_Roll/', 'Wishlist it on Steam'], ['https://misterdinguz.itch.io/squish-on-a-roll', 'Or play the demo on itch.io']] },
     { id: 'halfcocked', name: 'Half-Cocked', kind: 'Co-op flintlock hunting game for Steam', anchor: 'n-half-cocked',
       status: '<b>Coming to Steam in Early Access.</b> Hunt with up to three friends.', statusText: 'Coming to Steam in Early Access. Hunt with up to three friends.',
       short: 'Coming to Steam', hint: 'Hold to steady your hands. Let go to fire. Three in the black.', hintTouch: 'Drag to aim. Hold still to steady your hands, and let go to fire. Three in the black.', color: '#A9D2FF', deep: '#2F4F8F' }
@@ -199,7 +199,7 @@
   };
 
   // ---------------------------------------------------------- Squish
-  // The marshmallow from Squish n Pops and Squish on a Roll, drawn to match the game's cover: a round
+  // The marshmallow from Squish N Pops and Squish on a Roll, drawn to match the game's cover: a round
   // bun with a little parted tuft on top, and a big face. viewBox 0 0 128 122, and the body
   // spans x 11..117, y 10..110. Moods: awake, drowsy, asleep, happy, yawn, surprised, dizzy.
   // toys.js draws the same outline and face on canvas from K.SQ.
